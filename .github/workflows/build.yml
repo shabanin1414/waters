@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o "*.zip"
+      - run: ls src/main/java/ru/shabanin/realwater
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
