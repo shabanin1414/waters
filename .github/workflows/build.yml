@@ -5,8 +5,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "*.zip"
-      - run: ls src/main/java/ru/shabanin/realwater
+      - name: arrange
+        run: |
+          J=src/main/java/ru/shabanin/realwater
+          R=src/main/resources
+          A=$R/assets/realwater
+          C=$R/assets/minecraft/shaders/core
+          mkdir -p $J $R/META-INF $C $A/lang $A/blockstates $A/models/block $A/models/item
+          cp RealWater.java RealWaterFluid.java RealWaterType.java WaterSim.java $J/
+          cp pack.mcmeta $R/
+          cp mods.toml $R/META-INF/
+          cp en_us.json ru_ru.json $A/lang/
+          cp rendertype_translucent.json rendertype_translucent.vsh $C/
+          cp real_water_bucket.json $A/models/item/
+          cp "$(grep -l variants real_water*.json)" $A/blockstates/real_water.json
+          cp "$(grep -l particle real_water*.json)" $A/models/block/real_water.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
